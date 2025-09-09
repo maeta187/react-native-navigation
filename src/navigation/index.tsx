@@ -1,21 +1,38 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { HeaderButton, Text } from '@react-navigation/elements';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import { HeaderButton, Text } from '@react-navigation/elements'
 import {
   createStaticNavigation,
-  StaticParamList,
-} from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Image } from 'react-native';
-import bell from '../assets/bell.png';
-import newspaper from '../assets/newspaper.png';
-import { Home } from './screens/Home';
-import { Profile } from './screens/Profile';
-import { Settings } from './screens/Settings';
-import { Updates } from './screens/Updates';
-import { NotFound } from './screens/NotFound';
+  StaticParamList
+} from '@react-navigation/native'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import { Image } from 'react-native'
+import bell from '../assets/bell.png'
+import newspaper from '../assets/newspaper.png'
+import { Home } from './screens/Home'
+import { HomeScreen } from './screens/HomeScreen'
+import { NotFound } from './screens/NotFound'
+import { Profile } from './screens/Profile'
+import { Settings } from './screens/Settings'
+import { Updates } from './screens/Updates'
 
 const HomeTabs = createBottomTabNavigator({
   screens: {
+    HomeScreen: {
+      screen: HomeScreen,
+      options: {
+        title: 'HomeScreen',
+        tabBarIcon: ({ color, size }) => (
+          <Image
+            source={newspaper}
+            tintColor={color}
+            style={{
+              width: size,
+              height: size
+            }}
+          />
+        )
+      }
+    },
     Home: {
       screen: Home,
       options: {
@@ -26,11 +43,11 @@ const HomeTabs = createBottomTabNavigator({
             tintColor={color}
             style={{
               width: size,
-              height: size,
+              height: size
             }}
           />
-        ),
-      },
+        )
+      }
     },
     Updates: {
       screen: Updates,
@@ -41,14 +58,14 @@ const HomeTabs = createBottomTabNavigator({
             tintColor={color}
             style={{
               width: size,
-              height: size,
+              height: size
             }}
           />
-        ),
-      },
-    },
-  },
-});
+        )
+      }
+    }
+  }
+})
 
 const RootStack = createNativeStackNavigator({
   screens: {
@@ -56,20 +73,20 @@ const RootStack = createNativeStackNavigator({
       screen: HomeTabs,
       options: {
         title: 'Home',
-        headerShown: false,
-      },
+        headerShown: false
+      }
     },
     Profile: {
       screen: Profile,
       linking: {
         path: ':user(@[a-zA-Z0-9-_]+)',
         parse: {
-          user: (value) => value.replace(/^@/, ''),
+          user: (value) => value.replace(/^@/, '')
         },
         stringify: {
-          user: (value) => `@${value}`,
-        },
-      },
+          user: (value) => `@${value}`
+        }
+      }
     },
     Settings: {
       screen: Settings,
@@ -79,24 +96,24 @@ const RootStack = createNativeStackNavigator({
           <HeaderButton onPress={navigation.goBack}>
             <Text>Close</Text>
           </HeaderButton>
-        ),
-      }),
+        )
+      })
     },
     NotFound: {
       screen: NotFound,
       options: {
-        title: '404',
+        title: '404'
       },
       linking: {
-        path: '*',
-      },
-    },
-  },
-});
+        path: '*'
+      }
+    }
+  }
+})
 
-export const Navigation = createStaticNavigation(RootStack);
+export const Navigation = createStaticNavigation(RootStack)
 
-type RootStackParamList = StaticParamList<typeof RootStack>;
+type RootStackParamList = StaticParamList<typeof RootStack>
 
 declare global {
   namespace ReactNavigation {
